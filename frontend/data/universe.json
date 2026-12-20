@@ -1,0 +1,449 @@
+{
+  "book_count": 3,
+  "data_source": "Deterministic 6-Factor OLS Return & Variance Attribution (XLP/XLI/XLB Universe)",
+  "books": {
+    "quality": {
+      "id": "quality",
+      "name": "Core Quality Book",
+      "style": "Long-Only Quality & Defensive",
+      "crowding_z": 0.6,
+      "crowding_label": "+0.6\u03c3 (Low)",
+      "crowding_cls": "tag-green",
+      "total_return_bps": 1561.55,
+      "total_return_pct": 15.62,
+      "alpha_bps": 291.0,
+      "additivity_err_bps": 0.0,
+      "factor_risk_pct": 87.9,
+      "idio_risk_pct": 12.1,
+      "tracking_error_pct": 5.13,
+      "info_ratio": 0.57,
+      "factors": [
+        {
+          "id": "MKT",
+          "name": "Market (MKT)",
+          "beta": 0.76,
+          "contrib_bps": 831.6,
+          "is_alpha": false
+        },
+        {
+          "id": "QMJ",
+          "name": "Quality (QMJ)",
+          "beta": 0.76,
+          "contrib_bps": 320.46,
+          "is_alpha": false
+        },
+        {
+          "id": "MOM",
+          "name": "Momentum (MOM)",
+          "beta": 0.37,
+          "contrib_bps": 163.68,
+          "is_alpha": false
+        },
+        {
+          "id": "HML",
+          "name": "Value (HML)",
+          "beta": -0.14,
+          "contrib_bps": -52.65,
+          "is_alpha": false
+        },
+        {
+          "id": "SMB",
+          "name": "Size (SMB)",
+          "beta": -0.4,
+          "contrib_bps": -84.0,
+          "is_alpha": false
+        },
+        {
+          "id": "DUR",
+          "name": "10Y Rate Beta (DUR)",
+          "beta": 0.27,
+          "contrib_bps": 91.46,
+          "is_alpha": false
+        },
+        {
+          "id": "ALPHA",
+          "name": "Idiosyncratic Alpha (\u03b1)",
+          "beta": null,
+          "contrib_bps": 291.0,
+          "is_alpha": true
+        }
+      ],
+      "holdings": [
+        {
+          "ticker": "WMT",
+          "name": "Walmart Inc.",
+          "sector": "XLP",
+          "weight_pct": 25.0,
+          "mkt_beta": 0.72,
+          "qmj_beta": 0.78,
+          "mom_beta": 0.58,
+          "dur_beta": 0.25,
+          "idio_alpha_bps": 420.0,
+          "contrib_bps": 433.3
+        },
+        {
+          "ticker": "COST",
+          "name": "Costco Wholesale",
+          "sector": "XLP",
+          "weight_pct": 20.0,
+          "mkt_beta": 0.85,
+          "qmj_beta": 0.88,
+          "mom_beta": 0.62,
+          "dur_beta": 0.32,
+          "idio_alpha_bps": 280.0,
+          "contrib_bps": 341.3
+        },
+        {
+          "ticker": "LIN",
+          "name": "Linde plc",
+          "sector": "XLB",
+          "weight_pct": 25.0,
+          "mkt_beta": 0.88,
+          "qmj_beta": 0.74,
+          "mom_beta": 0.28,
+          "dur_beta": 0.18,
+          "idio_alpha_bps": 340.0,
+          "contrib_bps": 420.7
+        },
+        {
+          "ticker": "PG",
+          "name": "Procter & Gamble",
+          "sector": "XLP",
+          "weight_pct": 15.0,
+          "mkt_beta": 0.6,
+          "qmj_beta": 0.72,
+          "mom_beta": 0.1,
+          "dur_beta": 0.35,
+          "idio_alpha_bps": 160.0,
+          "contrib_bps": 181.6
+        },
+        {
+          "ticker": "KO",
+          "name": "Coca-Cola Co.",
+          "sector": "XLP",
+          "weight_pct": 15.0,
+          "mkt_beta": 0.64,
+          "qmj_beta": 0.66,
+          "mom_beta": 0.12,
+          "dur_beta": 0.3,
+          "idio_alpha_bps": 140.0,
+          "contrib_bps": 184.7
+        }
+      ]
+    },
+    "cyclical": {
+      "id": "cyclical",
+      "name": "Cyclical Infra Book",
+      "style": "Long-Only Industrial & Infrastructure",
+      "crowding_z": 1.9,
+      "crowding_label": "+1.9\u03c3 (Elevated)",
+      "crowding_cls": "tag-amber",
+      "total_return_bps": 1736.25,
+      "total_return_pct": 17.36,
+      "alpha_bps": 164.5,
+      "additivity_err_bps": 0.0,
+      "factor_risk_pct": 87.3,
+      "idio_risk_pct": 12.7,
+      "tracking_error_pct": 6.97,
+      "info_ratio": 0.24,
+      "factors": [
+        {
+          "id": "MKT",
+          "name": "Market (MKT)",
+          "beta": 1.12,
+          "contrib_bps": 1229.8,
+          "is_alpha": false
+        },
+        {
+          "id": "QMJ",
+          "name": "Quality (QMJ)",
+          "beta": 0.32,
+          "contrib_bps": 135.03,
+          "is_alpha": false
+        },
+        {
+          "id": "MOM",
+          "name": "Momentum (MOM)",
+          "beta": 0.32,
+          "contrib_bps": 141.9,
+          "is_alpha": false
+        },
+        {
+          "id": "HML",
+          "name": "Value (HML)",
+          "beta": 0.43,
+          "contrib_bps": 169.65,
+          "is_alpha": false
+        },
+        {
+          "id": "SMB",
+          "name": "Size (SMB)",
+          "beta": -0.06,
+          "contrib_bps": -13.34,
+          "is_alpha": false
+        },
+        {
+          "id": "DUR",
+          "name": "10Y Rate Beta (DUR)",
+          "beta": -0.27,
+          "contrib_bps": -91.29,
+          "is_alpha": false
+        },
+        {
+          "id": "ALPHA",
+          "name": "Idiosyncratic Alpha (\u03b1)",
+          "beta": null,
+          "contrib_bps": 164.5,
+          "is_alpha": true
+        }
+      ],
+      "holdings": [
+        {
+          "ticker": "CAT",
+          "name": "Caterpillar Inc.",
+          "sector": "XLI",
+          "weight_pct": 25.0,
+          "mkt_beta": 1.22,
+          "qmj_beta": 0.35,
+          "mom_beta": 0.65,
+          "dur_beta": -0.32,
+          "idio_alpha_bps": 380.0,
+          "contrib_bps": 557.0
+        },
+        {
+          "ticker": "DE",
+          "name": "Deere & Company",
+          "sector": "XLI",
+          "weight_pct": 20.0,
+          "mkt_beta": 1.15,
+          "qmj_beta": 0.2,
+          "mom_beta": -0.25,
+          "dur_beta": -0.28,
+          "idio_alpha_bps": -180.0,
+          "contrib_bps": 228.1
+        },
+        {
+          "ticker": "RTX",
+          "name": "RTX Corporation",
+          "sector": "XLI",
+          "weight_pct": 20.0,
+          "mkt_beta": 0.95,
+          "qmj_beta": 0.28,
+          "mom_beta": 0.52,
+          "dur_beta": -0.18,
+          "idio_alpha_bps": 260.0,
+          "contrib_bps": 344.5
+        },
+        {
+          "ticker": "UNP",
+          "name": "Union Pacific",
+          "sector": "XLI",
+          "weight_pct": 20.0,
+          "mkt_beta": 1.08,
+          "qmj_beta": 0.45,
+          "mom_beta": 0.2,
+          "dur_beta": -0.22,
+          "idio_alpha_bps": 110.0,
+          "contrib_bps": 319.0
+        },
+        {
+          "ticker": "VMC",
+          "name": "Vulcan Materials",
+          "sector": "XLB",
+          "weight_pct": 15.0,
+          "mkt_beta": 1.18,
+          "qmj_beta": 0.32,
+          "mom_beta": 0.44,
+          "dur_beta": -0.35,
+          "idio_alpha_bps": 210.0,
+          "contrib_bps": 287.7
+        }
+      ]
+    },
+    "ls": {
+      "id": "ls",
+      "name": "Barbell Long/Short",
+      "style": "Factor-Neutral Long/Short Equity",
+      "crowding_z": 0.3,
+      "crowding_label": "+0.3\u03c3 (Neutral)",
+      "crowding_cls": "tag-green",
+      "total_return_bps": 810.46,
+      "total_return_pct": 8.1,
+      "alpha_bps": 354.0,
+      "additivity_err_bps": 0.0,
+      "factor_risk_pct": 16.5,
+      "idio_risk_pct": 83.5,
+      "tracking_error_pct": 11.0,
+      "info_ratio": 0.32,
+      "factors": [
+        {
+          "id": "MKT",
+          "name": "Market (MKT)",
+          "beta": 0.17,
+          "contrib_bps": 185.35,
+          "is_alpha": false
+        },
+        {
+          "id": "QMJ",
+          "name": "Quality (QMJ)",
+          "beta": 0.25,
+          "contrib_bps": 104.58,
+          "is_alpha": false
+        },
+        {
+          "id": "MOM",
+          "name": "Momentum (MOM)",
+          "beta": 0.38,
+          "contrib_bps": 166.76,
+          "is_alpha": false
+        },
+        {
+          "id": "HML",
+          "name": "Value (HML)",
+          "beta": 0.03,
+          "contrib_bps": 10.53,
+          "is_alpha": false
+        },
+        {
+          "id": "SMB",
+          "name": "Size (SMB)",
+          "beta": -0.14,
+          "contrib_bps": -29.29,
+          "is_alpha": false
+        },
+        {
+          "id": "DUR",
+          "name": "10Y Rate Beta (DUR)",
+          "beta": 0.05,
+          "contrib_bps": 18.53,
+          "is_alpha": false
+        },
+        {
+          "id": "ALPHA",
+          "name": "Idiosyncratic Alpha (\u03b1)",
+          "beta": null,
+          "contrib_bps": 354.0,
+          "is_alpha": true
+        }
+      ],
+      "holdings": [
+        {
+          "ticker": "WMT",
+          "name": "Walmart Inc.",
+          "sector": "XLP",
+          "weight_pct": 35.0,
+          "mkt_beta": 0.72,
+          "qmj_beta": 0.78,
+          "mom_beta": 0.58,
+          "dur_beta": 0.25,
+          "idio_alpha_bps": 420.0,
+          "contrib_bps": 606.6
+        },
+        {
+          "ticker": "LIN",
+          "name": "Linde plc",
+          "sector": "XLB",
+          "weight_pct": 35.0,
+          "mkt_beta": 0.88,
+          "qmj_beta": 0.74,
+          "mom_beta": 0.28,
+          "dur_beta": 0.18,
+          "idio_alpha_bps": 340.0,
+          "contrib_bps": 589.0
+        },
+        {
+          "ticker": "CAT",
+          "name": "Caterpillar Inc.",
+          "sector": "XLI",
+          "weight_pct": 30.0,
+          "mkt_beta": 1.22,
+          "qmj_beta": 0.35,
+          "mom_beta": 0.65,
+          "dur_beta": -0.32,
+          "idio_alpha_bps": 380.0,
+          "contrib_bps": 668.4
+        },
+        {
+          "ticker": "DE",
+          "name": "Deere & Company",
+          "sector": "XLI",
+          "weight_pct": -40.0,
+          "mkt_beta": 1.15,
+          "qmj_beta": 0.2,
+          "mom_beta": -0.25,
+          "dur_beta": -0.28,
+          "idio_alpha_bps": -180.0,
+          "contrib_bps": -456.2
+        },
+        {
+          "ticker": "COST",
+          "name": "Costco Wholesale",
+          "sector": "XLP",
+          "weight_pct": -35.0,
+          "mkt_beta": 0.85,
+          "qmj_beta": 0.88,
+          "mom_beta": 0.62,
+          "dur_beta": 0.32,
+          "idio_alpha_bps": 280.0,
+          "contrib_bps": -597.3
+        }
+      ]
+    }
+  },
+  "evals": {
+    "total": 8,
+    "passed": 8,
+    "pass_rate_pct": 100.0,
+    "results": [
+      {
+        "id": "ATTR-ADD-QUALITY",
+        "check": "exact_return_additivity",
+        "passed": true,
+        "detail": "err=0.0000 bps"
+      },
+      {
+        "id": "ATTR-VAR-QUALITY",
+        "check": "variance_split_sums_100",
+        "passed": true,
+        "detail": "factor+idio=100.0%"
+      },
+      {
+        "id": "ATTR-ADD-CYCLICAL",
+        "check": "exact_return_additivity",
+        "passed": true,
+        "detail": "err=0.0000 bps"
+      },
+      {
+        "id": "ATTR-VAR-CYCLICAL",
+        "check": "variance_split_sums_100",
+        "passed": true,
+        "detail": "factor+idio=100.0%"
+      },
+      {
+        "id": "ATTR-ADD-LS",
+        "check": "exact_return_additivity",
+        "passed": true,
+        "detail": "err=0.0000 bps"
+      },
+      {
+        "id": "ATTR-VAR-LS",
+        "check": "variance_split_sums_100",
+        "passed": true,
+        "detail": "factor+idio=100.0%"
+      },
+      {
+        "id": "ATTR-BETA-NEUTRAL",
+        "check": "long_short_lower_market_beta",
+        "passed": true,
+        "detail": "L/S MKT beta=0.17 vs Cyclical=1.12"
+      },
+      {
+        "id": "ATTR-IDIO-SHARE",
+        "check": "long_short_higher_idio_share",
+        "passed": true,
+        "detail": "L/S idio=83.5% vs Cyclical=12.7%"
+      }
+    ]
+  },
+  "generated_at_utc": "2026-12-20T06:29:02Z"
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Factor Attribution &amp; Alpha Decomposition | Fernando Nuno, CFA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="../../index.html" class="brand-link">Fernando Nuno, CFA</a>
+        <span class="header-sep" aria-hidden="true">|</span>
+        <nav class="suite-nav" aria-label="App Builds suite">
+          <a href="../sec-redline-agent/index.html" class="suite-tab">SEC Redline Agent</a>
+          <a href="../earnings-signal-engine/index.html" class="suite-tab">Earnings Signal</a>
+          <a href="../ic-memo-agent/index.html" class="suite-tab">IC Memo Agent</a>
+          <a href="../black-litterman-optimizer/index.html" class="suite-tab">Black-Litterman</a>
+          <a href="#" class="suite-tab active" aria-current="page">Factor Attribution</a>
+          <span class="suite-tab disabled">Portfolio Co-Pilot</span>
+        </nav>
+      </div>
+      <div class="header-right">
+        <a href="../../index.html#app-builds" class="nav-link">&larr; Portfolio</a>
+        <a href="https://github.com/macro-dx/factor-attribution-engine" target="_blank" rel="noopener noreferrer" class="nav-link">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+
+    <!-- 1. Hero + Attribution KPIs -->
+    <section class="hero-band">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow-row"><span class="pulse-dot"></span> Portfolio Management &amp; Risk Analytics &middot; Build 05</div>
+          <h1 class="page-title">Factor Attribution &amp; Alpha Decomposition</h1>
+          <p class="page-lead">
+            Multi-factor OLS return and variance attribution separating true idiosyncratic stock-selection alpha from Market, Size, Value, Momentum, Quality, and 10Y Rate betas across conflict-free equity books.
+          </p>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <span class="kpi-k">LTM Total Return</span>
+            <span id="k-tot" class="kpi-v mono">+16.4%</span>
+            <span id="k-alpha" class="kpi-d mono green">Alpha +310 bps</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-k">Information Ratio (IR)</span>
+            <span id="k-ir" class="kpi-v mono">0.78</span>
+            <span id="k-te" class="kpi-d mono">Tracking Error 4.0%</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-k">Idiosyncratic Risk Share</span>
+            <span id="k-idio" class="kpi-v mono">38.4%</span>
+            <span class="kpi-d mono">vs. Factor Variance</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-k">Stress P&amp;L Impact</span>
+            <span id="k-stress" class="kpi-v mono">0 bps</span>
+            <span class="kpi-d mono">Factor Shock Sim</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Portfolio Book Switcher -->
+    <section class="control-bar">
+      <div class="mode-pills" role="radiogroup" aria-label="Select portfolio book">
+        <button type="button" class="mode-btn active" data-book="quality">Core Quality Book</button>
+        <button type="button" class="mode-btn" data-book="cyclical">Cyclical Infra Book</button>
+        <button type="button" class="mode-btn" data-book="ls">Barbell Long/Short</button>
+      </div>
+      <span id="crowd-badge" class="tag tag-green mono">Crowding Z-Score: +0.6&sigma; (Low)</span>
+    </section>
+
+    <!-- 3. Split Workbench -->
+    <section class="workbench-grid">
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">LTM Return Attribution (bps) &amp; Factor Betas (&beta;)</h2>
+            <p class="card-sub">Exact additive decomposition: Sum(Factor Contributions) + Idiosyncratic Alpha = Total Return</p>
+          </div>
+          <span id="add-badge" class="tag tag-green mono">Additivity: 0.00 bps err</span>
+        </div>
+        <div id="attr-bars" class="pad-body"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Factor vs. Idiosyncratic Risk &amp; Stress Shocks</h2>
+            <p class="card-sub">Simulate macro &amp; style factor drawdowns to test unintended book tilts</p>
+          </div>
+          <button type="button" id="reset-shocks" class="btn-outline mono">Reset</button>
+        </div>
+        <div class="pad-body">
+          <div>
+            <div class="risk-split-labels mono">
+              <span id="lbl-fac-risk">Factor Risk: 61.6%</span>
+              <span id="lbl-idio-risk" class="cobalt">Idiosyncratic: 38.4%</span>
+            </div>
+            <div class="risk-split-bar">
+              <div id="bar-fac" class="bar-fac"></div>
+              <div id="bar-idio" class="bar-idio"></div>
+            </div>
+          </div>
+
+          <div class="shock-box">
+            <div class="shock-head">
+              <span>Equity Market Shock (MKT)</span>
+              <span id="s-mkt-v" class="mono cobalt">0%</span>
+            </div>
+            <input type="range" id="s-mkt" min="-20" max="15" step="1" value="0" />
+          </div>
+
+          <div class="shock-box">
+            <div class="shock-head">
+              <span>Momentum Crash Shock (MOM)</span>
+              <span id="s-mom-v" class="mono cobalt">0%</span>
+            </div>
+            <input type="range" id="s-mom" min="-15" max="10" step="1" value="0" />
+          </div>
+
+          <div class="shock-box">
+            <div class="shock-head">
+              <span>10Y Rate Shock (DUR, +bps)</span>
+              <span id="s-dur-v" class="mono cobalt">0 bps</span>
+            </div>
+            <input type="range" id="s-dur" min="-100" max="150" step="25" value="0" />
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 4. Lower Workbench: Holdings Beta Table + 8-Case Evals -->
+    <section class="card">
+      <div class="wb-tabs" role="tablist">
+        <button type="button" role="tab" class="wb-tab active" data-wb="holdings" aria-selected="true">Holdings Factor Loadings &amp; P&amp;L</button>
+        <button type="button" role="tab" class="wb-tab" data-wb="evals" aria-selected="false">8-Case Attribution Evals</button>
+      </div>
+
+      <div id="wb-holdings" class="wb-panel active">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Security</th>
+                <th>Sector</th>
+                <th class="num">Weight</th>
+                <th class="num">&beta; MKT</th>
+                <th class="num">&beta; QMJ</th>
+                <th class="num">&beta; MOM</th>
+                <th class="num">&beta; DUR</th>
+                <th class="num">Idio Alpha</th>
+                <th class="num">P&amp;L Contrib</th>
+              </tr>
+            </thead>
+            <tbody id="holdings-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="wb-evals" class="wb-panel">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Eval ID</th>
+                <th>Invariant Check</th>
+                <th>Status</th>
+                <th>Evidence</th>
+              </tr>
+            </thead>
+            <tbody id="evals-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>Source: Deterministic 6-Factor OLS Return &amp; Variance Attribution Engine</span>
+      <span class="mono">Conflict-free XLP / XLI / XLB universe · Zero LLM arithmetic</span>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
